@@ -1,5 +1,9 @@
 ---
 name: yt-dlp
+license: MIT (see LICENSE). The generated CLI reference uses the Unlicense.
+metadata:
+  author: jpigla
+  version: "1.0.0"
 description: Inspect media formats, extract metadata or captions, collect links, download authorized video and audio, manage playlists and troubleshoot yt-dlp commands. Use for explicit media tasks or yt-dlp questions. A link alone does not request a download.
 compatibility: Requires a command runner and yt-dlp for media operations. Some tasks need network access, FFmpeg, ffprobe or a JavaScript runtime. Optional offline link discovery uses Python 3.11+.
 ---
