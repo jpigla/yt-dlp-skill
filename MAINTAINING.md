@@ -8,6 +8,8 @@ agentskills validate skills/yt-dlp
 python -m unittest discover -s tests -v
 ```
 
+Security tests exercise private link export, hostile metadata, command isolation and error handling. Keep the helper separate from unrestricted CLI examples. Test any new output fields with adversarial input.
+
 The tests compare public help signatures, install a temporary copy, check known token patterns and exercise the real CLI against a loopback server with a silent, generated clip. They do not measure live site availability or guarantee that every client follows instructions.
 
 Pushes to main and pull requests run checks. Only main can open maintenance issues. The Monday 06:23 UTC schedule and manual runs also compare the latest stable manual to the reviewed snapshot. GitHub may pause scheduled runs after prolonged inactivity. On a new fork enable Issues and Actions and create the labels below before running the workflow.

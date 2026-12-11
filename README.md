@@ -33,6 +33,18 @@ Reload the client and ask it to use the yt-dlp skill to explain a format selecto
 
 Use sources you have permission to access and process. The optional Python helper reads selected text locally. Media operations contact the selected service and may follow redirects. Review unfamiliar destinations and keep private links out of shared logs.
 
+## Private link handling
+
+Version 1.0.1 changes offline link discovery to return origin previews. To keep full links, use the explicit export mode in a private directory. The destination must be new. For example, from the installed skill directory:
+
+```sh
+python3 -I scripts/links.py --file selected.txt
+python3 -I scripts/links.py --file selected.txt --export private/links.txt
+python3 -I scripts/links.py --file selected.txt --inspect 1
+```
+
+Only the last command contacts a media source. Inspection accepts a fixed set of options and returns numeric facts and a live flag when available. Run it only for a trusted, authorized destination. The helper does not isolate network access. The [full CLI](skills/yt-dlp/references/cli.md) remains available separately. Its raw output and any exported file can contain secrets.
+
 ## Checks
 
 Reviewed 2026-12-11 with yt-dlp 2026.12.06. Scope limited to the packaged skill and local fixtures.
@@ -41,7 +53,8 @@ Reviewed 2026-12-11 with yt-dlp 2026.12.06. Scope limited to the packaged skill 
 | --- | --- |
 | Agent Skills metadata and standalone folder installation | ✅ Passed |
 | Instructions, hidden controls and handling of untrusted metadata | ✅ Reviewed |
-| Credential use, command arguments and output scope | ✅ Reviewed |
+| Hidden URL components and exclusive private export | ✅ Passed |
+| Typed metadata filtering and rejection of extra inspection flags | ✅ Passed |
 | Offline link discovery and local media processing | ✅ Passed |
 
 External scanners assess different risks. See the [Snyk report](https://skills.sh/jpigla/yt-dlp-skill/yt-dlp/security/snyk) for findings about signed URLs, untrusted metadata and commands that change local state.

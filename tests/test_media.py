@@ -9,6 +9,11 @@ import unittest
 from pathlib import Path
 
 
+class FixtureHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass  # Keep signed fixture URLs out of CI logs.
+
+
 class Media(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -19,7 +24,7 @@ class Media(unittest.TestCase):
                         "color=size=128x72:rate=10", "-f", "lavfi", "-i", "anullsrc",
                         "-t", "1", "-c:v", "mpeg4", "-c:a", "aac", "clip.mp4"],
                        cwd=cls.root, check=True)
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(cls.root))
+        handler = functools.partial(FixtureHandler, directory=str(cls.root))
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         cls.addClassCleanup(server.server_close)
@@ -62,3 +67,14 @@ class Media(unittest.TestCase):
         self.assertEqual(Path(path).name, "sample.mp3")
         self.assertEqual(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
                          "stream=codec_name", "-of", "csv=p=0", path], cwd=self.root, text=True).strip(), "mp3")
+
+    def test_filtered_inspection(self):
+        import sys
+        script = Path("skills/yt-dlp/scripts/links.py").resolve()
+        source = json.loads((self.root / "item.json").read_text())["webpage_url"]
+        result = subprocess.run([sys.executable, "-I", str(script), "--inspect", "1"],
+                                input=source + "?sig=SECRET", text=True, capture_output=True,
+                                timeout=30, cwd=self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("SECRET", result.stdout + result.stderr)
+        self.assertIsInstance(json.loads(result.stdout), dict)

@@ -44,7 +44,7 @@ class Skill(unittest.TestCase):
     def test_links(self):
         cmd = [sys.executable, str(ROOT / "scripts/links.py")]
         text = "(https://example.org/a) https://example.org/a file:///a https://u:p@host/a https://[bad"
-        self.assertEqual(json.loads(subprocess.check_output(cmd, text=True, input=text)), ["https://example.org/a"])
+        self.assertEqual(json.loads(subprocess.check_output(cmd, text=True, input=text)), ["https://example.org/..."])
 
     def test_reference(self):
         output = subprocess.check_output(["yt-dlp", "--ignore-config", "--no-plugin-dirs", "--help"], text=True)
