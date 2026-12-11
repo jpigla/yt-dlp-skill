@@ -1,7 +1,7 @@
 # yt-dlp Agent Skill for Codex and Claude Code
 
 [![Skill checks](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml)
-[![skills.sh](https://img.shields.io/badge/skills.sh-yt--dlp-161616)](https://skills.sh/jpigla/yt-dlp-skill/yt-dlp)
+[![skills.sh](https://skills.sh/b/jpigla/yt-dlp-skill)](https://skills.sh/jpigla/yt-dlp-skill/yt-dlp)
 
 Inspect video formats, download authorized media, extract audio, save subtitles and process playlists with [yt-dlp](https://github.com/yt-dlp/yt-dlp). This [Agent Skill](skills/yt-dlp/SKILL.md) works with Codex, Claude Code and other [Agent Skills](https://agentskills.io/specification) clients that can run local commands.
 
