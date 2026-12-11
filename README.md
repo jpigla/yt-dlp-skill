@@ -1,6 +1,7 @@
 # yt-dlp Agent Skill for Codex and Claude Code
 
 [![Skill checks](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml)
+[![skills.sh](https://img.shields.io/badge/skills.sh-yt--dlp-161616)](https://skills.sh/jpigla/yt-dlp-skill/yt-dlp)
 
 Inspect video formats, download authorized media, extract audio, save subtitles and process playlists with [yt-dlp](https://github.com/yt-dlp/yt-dlp). This [Agent Skill](skills/yt-dlp/SKILL.md) works with Codex, Claude Code and other [Agent Skills](https://agentskills.io/specification) clients that can run local commands.
 
@@ -42,6 +43,8 @@ Reviewed 2026-12-11 with yt-dlp 2026.12.06. Scope limited to the packaged skill 
 | Instructions, hidden controls and handling of untrusted metadata | ✅ Reviewed |
 | Credential use, command arguments and output scope | ✅ Reviewed |
 | Offline link discovery and local media processing | ✅ Passed |
+
+External scanners assess different risks. See the [Snyk report](https://skills.sh/jpigla/yt-dlp-skill/yt-dlp/security/snyk) for findings about signed URLs, untrusted metadata and commands that change local state.
 
 See [workflow runs](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml) and [maintenance instructions](MAINTAINING.md).
 
