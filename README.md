@@ -1,6 +1,10 @@
-# yt-dlp for AI agents
+# yt-dlp Agent Skill for Codex and Claude Code
 
-Use natural language to inspect media, save captions, select tracks, process playlists or diagnose yt-dlp commands. The [skill](skills/yt-dlp/SKILL.md) uses your installed CLI directly. Its [searchable reference](skills/yt-dlp/references/cli.md) covers the stable command groups, presets and compatibility notes. Site support depends on your installed version and the source.
+[![Skill checks](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml)
+
+Inspect video formats, download authorized media, extract audio, save subtitles and process playlists with [yt-dlp](https://github.com/yt-dlp/yt-dlp). This [Agent Skill](skills/yt-dlp/SKILL.md) works with Codex, Claude Code and other [Agent Skills](https://agentskills.io/specification) clients that can run local commands.
+
+Ask for a specific result, such as "Save only the manual English captions for this talk as SRT." The skill guides your agent through track selection, file handling and verification. Its [CLI reference](skills/yt-dlp/references/cli.md) covers stable options, presets and compatibility notes. Site support depends on your installed version and the source.
 
 ## Install
 
@@ -41,6 +45,8 @@ Reviewed 2026-12-11 with yt-dlp 2026.12.06. Scope limited to the packaged skill 
 
 See [workflow runs](https://github.com/jpigla/yt-dlp-skill/actions/workflows/checks.yml) and [maintenance instructions](MAINTAINING.md).
 
-## Sources
+## License and credits
 
-GitHub fork of [lwmxiaobei/yt-dlp-skill](https://github.com/lwmxiaobei/yt-dlp-skill). The current implementation is independently written. The CLI reference is generated from the [yt-dlp manual](https://github.com/yt-dlp/yt-dlp) under the [Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE). No yt-dlp executable is bundled.
+The original work by jpigla is available under the [MIT License](LICENSE). The generated CLI reference uses the [yt-dlp manual](https://github.com/yt-dlp/yt-dlp) under the [Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE). No yt-dlp executable is bundled.
+
+This project started as a fork of [lwmxiaobei/yt-dlp-skill](https://github.com/lwmxiaobei/yt-dlp-skill). The current implementation was written independently. The MIT license does not apply to the historical upstream files.
